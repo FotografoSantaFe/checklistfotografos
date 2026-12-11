@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checklist de fotos para eventos</title>
+<meta name="claude:search" content="App móvil para fotógrafos de eventos. Ofrece una lista de eventos (boda, 15 años, exteriores de 15 años con 20 poses, bautismo y confirmación) con checklists de fotos indispensables que se tildan, y cuatro mensajes listos para enviar a clientes antes y después del evento. Estilo limpio en blanco y negro, pensado para usar en el celular, similar a una app de listas de control.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ef;--card:#fff;--ink:#111;--mut:#5b5b5b;--line:#d9d7d0;--trk:#e2e0d9;--acc:#111;--onacc:#fff;--note:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--card:#1d1d1d;--ink:#f2f2f2;--mut:#aaa;--line:#333;--trk:#333;--acc:#f2f2f2;--onacc:#111;--note:#2b2616}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Josefin Sans',system-ui,sans-serif;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:640px;margin:0 auto;padding:0 16px calc(86px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--line);margin:0 -16px;padding-left:16px;padding-right:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.chip{background:#fff;border-radius:10px;width:84px;height:54px;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center}
+.chip img{width:80px;display:block}
+.brand h1{font-size:19px;font-weight:700}
+.brand small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;padding-right:12px}
+</style>
+<div class="wrap">
+<header class="top" id="hd"></header>
+<main id="view"></main>
+</div>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mut)}
+.tabs a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav class="tabs" aria-label="Secciones">
+<a href="#inicio" id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 3-4M8 16h8"/></svg>Eventos</a>
+<a href="#mensajes" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensajes</a>
+</nav>
+
+<style>
+.lead{margin:18px 0 4px;font-size:24px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;text-decoration:none}
+.card h3{font-size:19px;font-weight:700}
+.card p{margin:3px 0 10px;color:var(--mut);font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--trk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .25s}
+.cnt{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.foot{margin:18px 0 0;text-align:center;color:var(--mut);font-size:13px}
+</style>
+<style>
+.ttl{font-size:26px;font-weight:700;margin:4px 0 8px}
+.note{background:var(--note);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600}
+.sw input{width:20px;height:20px;accent-color:#111}
+.sec{margin-top:18px}
+.sec h3{font-size:16px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px;padding:0 2px 6px}
+.sec h3 span{font:600 13px Inter,sans-serif;color:var(--mut);letter-spacing:0;text-transform:none}
+.sec ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it+.it{border-top:1px solid var(--line)}
+.it label{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;min-height:48px;cursor:pointer}
+.it input{position:absolute;opacity:0;width:1px;height:1px}
+.bx{flex:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;margin-top:0;display:flex;align-items:center;justify-content:center}
+.bx svg{width:16px;height:16px;stroke:var(--onacc);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.it input:checked+.bx{background:var(--acc)}
+.it input:checked+.bx svg{opacity:1}
+.it input:focus-visible+.bx{outline:3px solid #2f6fed;outline-offset:2px}
+.tx{flex:1;min-width:0}
+.t{display:block}
+.tip{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.it input:checked~.tx .t{text-decoration:line-through;color:var(--mut)}
+.dt{flex:none;font:12px/1.6 Arial,sans-serif;letter-spacing:1px;color:var(--ink)}
+.num{flex:none;font:700 12px Inter,sans-serif;color:var(--mut);width:22px;text-align:right;padding-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:var(--onacc)}
+.rst{margin:22px 0 4px;text-align:center}
+</style>
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:12px 0 18px}
+.form label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.form .w2{grid-column:1/-1}
+.form input,.form select{width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.mc h3{font-size:18px;font-weight:700}
+.when{display:inline-block;margin:6px 0 10px;padding:3px 10px;border-radius:99px;background:var(--trk);font-size:12.5px;font-weight:600}
+.mc textarea{width:100%;min-height:120px;resize:none;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;font-size:14.5px;line-height:1.5;overflow:hidden}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts .btn{flex:1;min-width:130px}
+.hint{font-size:13px;color:var(--mut);margin:0 0 6px}
+</style>
+
+<script>
+var P={3:'●●●',2:'●●○',1:'●○○'};
+var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var EV=[
+{id:'boda',name:'Boda',desc:'Preparativos, ceremonia, familia, sesión de novios y fiesta',ev:'la boda',de:'de la boda',note:'',secs:[
+{t:'Preparativos de la novia',i:[[3,'Vestido colgado en percha, a la luz de una ventana'],[3,'Retrato de la novia ya vestida, sola, junto a la ventana'],[2,'Mamá o madrina ayudando con el vestido'],[2,'Detalles: zapatos, ramo, anillos, perfume, joyas, invitación'],[2,'Maquillaje y peinado en proceso'],[1,'Damas de honor y amigas preparándose']]},
+{t:'Preparativos del novio',i:[[3,'Retrato del novio con el traje terminado'],[2,'Detalles: gemelos, reloj, zapatos, boutonnière'],[2,'Con padrinos, padre y amigos antes de salir'],[1,'Momento de acomodar la corbata o el moño']]},
+{t:'Llegada y ceremonia',i:[[3,'Llegada del novio al lugar'],[3,'Llegada de la novia (auto, padre, cortejo)'],[3,'Primera mirada: reacción del novio al ver a la novia'],[3,'Entrada de la novia del brazo de su padre'],[3,'Reacción de los padres y de los invitados'],[3,'Intercambio de votos y de anillos'],[3,'El beso'],[2,'Firma del acta con los testigos'],[2,'Lugar de la ceremonia: decoración, sillas, ingreso'],[2,'Salida de los novios con arroz, pétalos o burbujas']]},
+{t:'Fotos de familia',i:[[3,'Novios con los padres de ella'],[3,'Novios con los padres de él'],[3,'Novios con ambas familias juntas'],[3,'Con hermanos y abuelos'],[2,'Con padrinos y testigos'],[2,'Con amigos cercanos'],[2,'Familia extendida, por ramas']]},
+{t:'Sesión de novios',i:[[3,'Retratos de pareja: caminando, abrazados, frente a frente'],[3,'Frente con frente y beso a contraluz'],[2,'Retratos individuales de cada uno'],[2,'Detalle de manos y anillos'],[2,'Vestido y cola en movimiento'],[1,'Gran angular con el paisaje o el lugar']]},
+{t:'Recepción y fiesta',i:[[3,'Ingreso de los novios a la fiesta'],[3,'Baile de los novios (vals)'],[3,'Baile con papá y con mamá'],[3,'Brindis y discursos (rostro de quien habla y de los novios)'],[3,'Corte de torta'],[3,'Foto grupal con todos los invitados'],[2,'Lanzamiento de ramo y liga'],[2,'Mesas, centros de mesa, cartelería y mesa dulce, sin gente'],[2,'Grupos de amigos por mesa'],[2,'Pista llena y baile desatado'],[2,'Salida o despedida de los novios'],[1,'DJ, banda y cotillón']]}
+]},
+{id:'quince',name:'15 años (salón)',desc:'Ingreso, familia, vals, brindis, baile y cierre de la fiesta',ev:'la fiesta de 15 años',de:'de los 15 años',note:'Ordená el checklist según el cronograma que te pase la familia: hacé las fotos de mesas y detalles antes de que se llene el salón.',secs:[
+{t:'Salón y llegada de invitados',i:[[3,'Salón armado: gran angular, mesas, cartelería y decoración'],[2,'Mesa dulce, torta y souvenirs, antes de que lleguen los invitados'],[2,'Llegada de la familia directa'],[1,'Llegada de amigas del colegio y de otros grupos (club, gimnasia, etc.)']]},
+{t:'Ingreso de la quinceañera',i:[[3,'Ingreso con chispas frías: ráfaga de entrada'],[3,'Reacción de padres y abuelos'],[3,'Retrato individual: cuerpo entero, medio plano y detalles'],[3,'Con papá, con mamá, con ambos, hermanos y abuelos'],[3,'Familia completa'],[2,'Con amigas del colegio y otros grupos: curso completo y de a pocas'],[2,'Mesa por mesa con la cumpleañera']]},
+{t:'Cena y juegos',i:[[2,'Candid de mesas: risas, brindis, charlas'],[2,'Cumpleañera saludando y abrazando invitados'],[2,'Juegos o bingo: caras, ganadores, premios'],[1,'DJ o animador y ambiente general en picado']]},
+{t:'Momentos centrales',i:[[3,'Rostro de la cumpleañera y de los padres durante el video'],[3,'Foto simbólica en la mesa dulce: sola, con padres y con amigas'],[3,'Vals con papá'],[3,'Otros valses o bailes familiares'],[3,'Brindis con copa en alto'],[3,'Velas o torta: soplido y aplausos (confirmar con la familia)'],[2,'Cabina de fotos con props']]},
+{t:'Baile y cierre',i:[[3,'Foto grupal general de todos los invitados'],[2,'Primera tanda: pista llena, saltos y abrazos'],[2,'Glitter: lluvia de brillos a contraluz'],[2,'Juego de la silla u otros juegos'],[2,'Cotillón puesto: selfies grupales'],[2,'Foto final: cumpleañera con sus padres, despedida'],[1,'Comida de trasnoche y candid de invitados'],[1,'Últimos invitados y pista vacía']]}
+]},
+{id:'exteriores',name:'Exteriores de 15 años',desc:'20 poses sugeridas: de pie, de espaldas, sentada, acostada y retratos',ev:'la sesión de exteriores',de:'de la sesión de exteriores',note:'Mejor luz: la primera hora después del amanecer o la hora previa al atardecer. Llevá un paño para sentarla o acostarla, y a alguien que acomode el vestido entre toma y toma.',secs:[
+{t:'De pie',i:[[0,'Frontal, mirada a cámara, peso en una pierna','Manos sueltas y hombros relajados.'],[0,'Tres cuartos mirando sobre el hombro','Que gire el torso y baje levemente el mentón.'],[0,'De perfil, mirando al horizonte','Con luz suave de costado o contraluz, se marca el contorno del rostro.'],[0,'Caminando hacia la cámara','Paso lento y natural, mirando un punto detrás de vos. Disparo en ráfaga.'],[0,'Giro del vestido','Que gire sobre sí misma. Ráfaga y velocidad de 1/500 o más.'],[0,'Manos en la cintura o sosteniendo la falda','Falda abierta con ambas manos, pose de princesa.'],[0,'Apoyada en pared, árbol o columna','Una pierna cruzada y la espalda relajada.']]},
+{t:'De espaldas',i:[[0,'De espaldas, mirando sobre el hombro','Muestra el detalle de la espalda del vestido.'],[0,'De espaldas, alejándose caminando','Cola y cabello en movimiento. Plano general.'],[0,'De espaldas, mirando el paisaje','Cola extendida y brazos relajados o abiertos. Gran angular.']]},
+{t:'Sentada',i:[[0,'Sentada en escalera o banco','Vestido extendido, postura recta, manos en el regazo.'],[0,'Sentada en el piso con el vestido en abanico','Tomada desde arriba para mostrar la falda abierta.'],[0,'Sentada de costado, piernas cruzadas','Con ramo o tiara. Mirada a cámara o hacia abajo.']]},
+{t:'Acostada',i:[[0,'Acostada boca arriba sobre pasto u hojas','Vestido abierto y cámara cenital. Poné un paño debajo para no ensuciarlo.'],[0,'Acostada de lado, apoyada en el codo','Cámara a la altura de sus ojos y sonrisa suave.']]},
+{t:'Retratos y detalles',i:[[0,'Primer plano tipo beauty','Luz suave y mirada a cámara. Teleobjetivo corto, tipo 85 o 135 mm.'],[0,'Risa espontánea','Contale algo gracioso y disparás mientras mira hacia otro lado.'],[0,'Detalle de manos con anillo o ramo','Plano cerrado y fondo desenfocado.'],[0,'Detalle de zapatos y bajo del vestido','A ras del piso, con movimiento de la tela.'],[0,'Abrazo con papá o con mamá','Que se miren entre ellos y no a cámara, para que salga emotiva.']]}
+]},
+{id:'bautismo',name:'Bautismo',desc:'Preparativos, ceremonia, familia y festejo',ev:'el bautismo',de:'del bautismo',note:'Consultá antes al sacerdote: si se puede usar flash, desde dónde fotografiar y si hay momentos sin fotos.',secs:[
+{t:'Llegada y preparativos',i:[[3,'Bebé con la ropa de bautismo, retrato tranquilo'],[2,'Detalles: vela, toalla, rosario, medallita, ropón'],[2,'Llegada de padres, padrinos y abuelos'],[1,'Iglesia por fuera y por dentro']]},
+{t:'Ceremonia',i:[[3,'Ingreso del bebé en brazos de sus padres'],[3,'Momento del agua bautismal'],[3,'Reacción de padres y padrinos'],[3,'Padrinos con la vela encendida'],[2,'Unción y bendición del sacerdote'],[2,'Firma del libro de bautismo'],[1,'Gran angular de la iglesia con los invitados']]},
+{t:'Familia',i:[[3,'Bebé con mamá, con papá y con ambos'],[3,'Con padrinos'],[3,'Con abuelos'],[3,'Familia completa en el atrio o frente a la iglesia'],[2,'Con hermanos y primos'],[2,'Foto grupal con todos los invitados']]},
+{t:'Festejo',i:[[3,'Detalles del bebé: manitas, pies y mirada'],[2,'Torta y mesa dulce'],[2,'Souvenirs y detalles de la decoración'],[2,'Brindis y candid de invitados'],[1,'Bebé dormido o en brazos de familiares']]}
+]},
+{id:'confirmacion',name:'Confirmación',desc:'Preparativos, ceremonia, familia, grupo de catequesis y festejo',ev:'la confirmación',de:'de la confirmación',note:'Consultá antes al sacerdote: si se puede usar flash, desde dónde fotografiar y si hay momentos sin fotos.',secs:[
+{t:'Llegada y preparativos',i:[[3,'Retrato del confirmante vestido para la ocasión, solo'],[2,'Detalles: cruz, medalla, rosario, biblia, vela'],[2,'Llegada con los padres y padrinos'],[1,'Iglesia por fuera y por dentro']]},
+{t:'Ceremonia',i:[[3,'Ingreso en procesión con su grupo'],[3,'Imposición de manos y crismación'],[3,'Con el padrino o la madrina, mano en el hombro'],[3,'Reacción de padres y familia'],[2,'Entrega del certificado o recuerdo'],[2,'Con el sacerdote u obispo'],[1,'Gran angular de la celebración con los invitados']]},
+{t:'Familia y grupos',i:[[3,'Con papá, con mamá y con ambos'],[3,'Con padrino y madrina'],[3,'Con abuelos y hermanos'],[3,'Familia completa'],[2,'Con compañeros de catequesis y catequistas'],[2,'Foto grupal con todos los invitados']]},
+{t:'Festejo',i:[[2,'Torta y mesa dulce'],[2,'Brindis y candid de invitados'],[2,'Detalles: souvenirs y decoración'],[1,'Confirmante con sus amigos']]}
+]}
+];
+
+var $=function(s){return document.querySelector(s)};
+var mem={};
+function load(k,d){try{var v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return mem[k]!==undefined?mem[k]:d}
+function save(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var checks=load('cf-checks',{});
+var only3=false;
+
+function total(ev){var n=0;ev.secs.forEach(function(s){n+=s.i.length});return n}
+function done(ev){var c=checks[ev.id]||{},n=0;for(var k in c){if(c[k])n++}return n}
+
+function brandHd(t,s){return '<div class="brand"><div class="chip"><img src="logo.png" alt="Martin Gudiño Fotógrafo"></div><div><h1>'+t+'</h1><small>'+s+'</small></div></div>'}
+
+function viewHome(){
+ $('#hd').innerHTML=brandHd('Checklist de eventos','Martín Gudiño · Fotógrafo');
+ var h='<h2 class="lead">¿Qué evento vas a fotografiar?</h2><p class="sub">Elegí el evento y tildá cada foto a medida que la hacés.</p>';
+ EV.forEach(function(ev){
+  var t=total(ev),d=done(ev);
+  h+='<a class="card" href="#'+ev.id+'"><h3>'+ev.name+'</h3><p>'+ev.desc+'</p><div class="bar"><i style="width:'+(t?d/t*100:0)+'%"></i></div><div class="cnt"><span>'+d+' de '+t+(ev.id==='exteriores'?' poses':' fotos')+'</span><span>Abrir ›</span></div></a>';
+ });
+ h+='<p class="foot">Tel. 3426 139885 · Instagram @fotografosantafe</p>';
+ $('#view').innerHTML=h;
+}
+
+function listHtml(ev){
+ var c=checks[ev.id]||{},h='',n=0;
+ ev.secs.forEach(function(s,si){
+  var items='',cnt=0,dn=0;
+  s.i.forEach(function(it,ii){
+   n++;
+   var k=si+'-'+ii;
+   if(c[k])dn++;
+   if(only3&&it[0]!==3)return;
+   cnt++;
+   items+='<li class="it"><label>'+(it[0]===0?'<span class="num">'+n+'</span>':'')+'<input type="checkbox" data-k="'+k+'"'+(c[k]?' checked':'')+'><span class="bx">'+CHK+'</span><span class="tx"><span class="t">'+it[1]+'</span>'+(it[2]?'<span class="tip">'+it[2]+'</span>':'')+'</span>'+(it[0]?'<span class="dt" title="Prioridad">'+P[it[0]]+'</span>':'')+'</label></li>';
+  });
+  if(cnt)h+='<section class="sec"><h3>'+s.t+'<span data-s="'+si+'">'+dn+'/'+s.i.length+'</span></h3><ul>'+items+'</ul></section>';
+ });
+ return h||'<p class="sub">No hay fotos imprescindibles en este evento.</p>';
+}
+
+function upd(ev){
+ var t=total(ev),d=done(ev);
+ $('#pc').textContent=d+' de '+t;
+ $('#pb').style.width=(t?d/t*100:0)+'%';
+ var c=checks[ev.id]||{};
+ ev.secs.forEach(function(s,si){
+  var el=document.querySelector('[data-s="'+si+'"]');if(!el)return;
+  var dn=0;s.i.forEach(function(x,ii){if(c[si+'-'+ii])dn++});
+  el.textContent=dn+'/'+s.i.length;
+ });
+}
+
+function viewEvent(ev){
+ $('#hd').innerHTML='<a class="back" href="#inicio">‹ Eventos</a>';
+ var t=total(ev),d=done(ev),ex=ev.id==='exteriores';
+ var h='<h2 class="ttl">'+ev.name+'</h2>';
+ if(ev.note)h+='<div class="note">'+ev.note+'</div>';
+ h+='<div class="prog"><div class="cnt" style="margin:0 0 6px"><span id="pc">'+d+' de '+t+'</span><span>'+(ex?'poses':'fotos')+'</span></div><div class="bar"><i id="pb" style="width:'+(t?d/t*100:0)+'%"></i></div></div>';
+ if(!ex)h+='<div class="opts"><label class="sw"><input type="checkbox" id="f3"'+(only3?' checked':'')+'> Solo imprescindibles</label><span class="hint" style="margin:0">●●● imprescindible · ●●○ importante · ●○○ si hay tiempo</span></div>';
+ h+='<div id="lst">'+listHtml(ev)+'</div><div class="rst"><button class="btn" id="rs" type="button">Reiniciar lista</button></div>';
+ $('#view').innerHTML=h;
+ $('#lst').onchange=function(e){
+  var k=e.target.getAttribute('data-k');if(!k)return;
+  checks[ev.id]=checks[ev.id]||{};checks[ev.id][k]=e.target.checked;
+  save('cf-checks',checks);upd(ev);
+ };
+ var f=$('#f3');
+ if(f)f.onchange=function(){only3=f.checked;$('#lst').innerHTML=listHtml(ev)};
+ var rs=$('#rs'),tm;
+ rs.onclick=function(){
+  if(rs.dataset.ask){clearTimeout(tm);checks[ev.id]={};save('cf-checks',checks);$('#lst').innerHTML=listHtml(ev);upd(ev);rs.textContent='Reiniciar lista';delete rs.dataset.ask;return}
+  rs.dataset.ask='1';rs.textContent='Tocá de nuevo para borrar las marcas';
+  tm=setTimeout(function(){rs.textContent='Reiniciar lista';delete rs.dataset.ask},4000);
+ };
+}
+
+var SIGN='\n\nMartín Gudiño · Fotógrafo\n📞 3426 139885 · 📸 @fotografosantafe';
+var REVIEW='https://share.google/T5OXo8IiU0ftvMbio';
+var MS=[
+{t:'1 · Antes: bienvenida y preparación',w:'Enviar 1 semana antes',f:function(c,e){
+ return '¡Hola '+c.n+'! 👋 Soy Martín Gudiño, tu fotógrafo '+e.de+'. Falta poco para '+e.ev+(c.f?' del '+c.f:'')+' y quiero que todo salga tal cual lo soñaste, así que te pido algunos datos para prepararme:\n\n📋 El cronograma del día (horarios de ingreso, momentos clave, etc.).\n👨‍👩‍👧 Las personas que sí o sí tienen que salir en las fotos (familiares, abuelos, amigos, grupos).\n✨ Cualquier pedido especial o algo que prefieras evitar.\n📍 La dirección del lugar y a qué hora puedo llegar para recorrerlo y armar el equipo.\n\nCuanto más me cuentes, mejor va a ser el resultado. ¡Gracias por confiar en mí para un día tan importante!'+SIGN}},
+{t:'2 · Antes: último recordatorio',w:'Enviar el día anterior',f:function(c,e){
+ return '¡Hola '+c.n+'! 😊 Ya casi llegó el gran día '+e.de+'. Te dejo unos consejos para que las fotos salgan hermosas:\n\n• Descansá bien esta noche, tomá agua y comé algo antes de arrancar.\n• Avisale a tu familia y amigos que habrá momentos de fotos grupales, así colaboran cuando los llame.\n• Elegí a una persona de confianza que me ayude a ubicar a los familiares para las fotos grupales.\n• Tené a mano los detalles que quieras fotografiar (anillos, invitación, zapatos, accesorios, souvenirs).\n• Si hay algún cambio en el cronograma, avisame cuando puedas.\n\nNos vemos mañana a las '+c.h+' hs en '+c.l+'. Disfrutá cada momento, de capturarlo me encargo yo. 📸'+SIGN}},
+{t:'3 · Después: agradecimiento',w:'Enviar al día siguiente',f:function(c,e){
+ return '¡Hola '+c.n+'! 💛 Quería agradecerte de corazón por haberme hecho parte '+e.de+'. Fue un honor acompañarlos y capturar momentos tan lindos e irrepetibles. Gracias por la confianza, la buena onda y por dejarme ser testigo de un día tan especial.\n\nYa estoy trabajando en la selección y edición de las fotos. Apenas estén listas te aviso para que las veas. ¡Un abrazo enorme!'+SIGN}},
+{t:'4 · Después: galería lista y opinión',w:'Enviar cuando las fotos estén editadas',f:function(c,e){
+ return '¡Hola '+c.n+'! 🎉 Tengo muy buenas noticias: las fotos '+e.de+' ya están editadas y listas. Podés verlas y descargarlas acá:\n\n👉 '+c.g+'\n\nCompartí el link con tu familia y amigos para que también disfruten de la galería.\n\nSi te gustó mi trabajo y la atención, me ayudaría muchísimo que dejes tu opinión en Google. Lleva solo un minuto y ayuda a que otras familias me conozcan:\n\n⭐ '+REVIEW+'\n\n¡Gracias de nuevo por confiar en mí! Un abrazo.'+SIGN}}
+];
+
+function fdate(v){if(!v)return '';var p=v.split('-').map(Number);try{return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}catch(e){return ''}}
+var cli=load('cf-cliente',{n:'',e:'quince',f:'',l:'',h:'',g:''});
+
+function vals(){
+ var e=EV.find(function(x){return x.id===cli.e})||EV[1];
+ return {c:{n:cli.n||'[nombre]',f:fdate(cli.f),l:cli.l||'[lugar]',h:cli.h||'[hora]',g:cli.g||'[link de la galería]'},e:e};
+}
+function fill(){
+ var v=vals();
+ MS.forEach(function(m,i){
+  var ta=$('#m'+i),txt=m.f(v.c,v.e);
+  ta.value=txt;ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px';
+  $('#w'+i).href='https://wa.me/?text='+encodeURIComponent(txt);
+ });
+}
+async function copy(txt,ta){
+ try{await navigator.clipboard.writeText(txt);return true}catch(e){}
+ try{ta.removeAttribute('readonly');ta.focus();ta.select();ta.setSelectionRange(0,99999);var ok=document.execCommand('copy');ta.setAttribute('readonly','');return ok}catch(e2){return false}
+}
+function viewMsgs(){
+ $('#hd').innerHTML=brandHd('Mensajes para clientes','Antes y después del evento');
+ var h='<p class="sub" style="margin-top:16px">Completá los datos del cliente y los mensajes se arman solos. Después copiá o enviá por WhatsApp.</p><div class="form">'
+ +'<label class="w2">Nombre del cliente<input id="fn" type="text" autocomplete="off" value=""></label>'
+ +'<label class="w2">Evento<select id="fe">'+EV.map(function(x){return '<option value="'+x.id+'"'+(x.id===cli.e?' selected':'')+'>'+x.name+'</option>'}).join('')+'</select></label>'
+ +'<label>Fecha<input id="ff" type="date"></label>'
+ +'<label>Hora de llegada<input id="fh" type="time"></label>'
+ +'<label class="w2">Lugar<input id="fl" type="text" autocomplete="off"></label>'
+ +'<label class="w2">Link de la galería<input id="fg" type="url" autocomplete="off" placeholder="https://"></label></div>';
+ MS.forEach(function(m,i){
+  h+='<section class="mc"><h3>'+m.t+'</h3><span class="when">'+m.w+'</span><textarea id="m'+i+'" readonly aria-label="'+m.t+'"></textarea><div class="acts"><button class="btn pri" type="button" data-c="'+i+'">Copiar</button><a class="btn" id="w'+i+'" href="#" target="_blank" rel="noopener">WhatsApp</a></div></section>';
+ });
+ $('#view').innerHTML=h;
+ var map={fn:'n',fe:'e',ff:'f',fh:'h',fl:'l',fg:'g'};
+ for(var id in map){(function(id,k){var el=$('#'+id);el.value=cli[k]||(k==='e'?'quince':'');var fn=function(){cli[k]=el.value;save('cf-cliente',cli);fill()};el.oninput=fn;el.onchange=fn})(id,map[id])}
+ fill();
+ $('#view').onclick=function(e){
+  var b=e.target.closest('[data-c]');if(!b)return;
+  var ta=$('#m'+b.getAttribute('data-c'));
+  copy(ta.value,ta).then(function(ok){
+   b.textContent=ok?'¡Copiado!':'Mantené apretado el texto para copiar';
+   if(!ok){ta.focus();ta.select()}
+   setTimeout(function(){b.textContent='Copiar'},2200);
+  });
+ };
+}
+
+function route(){
+ var h=(location.hash||'#inicio').slice(1);
+ var ev=EV.find(function(e){return e.id===h});
+ $('#view').onclick=null;
+ if(ev)viewEvent(ev);else if(h==='mensajes')viewMsgs();else viewHome();
+ $('#t1').setAttribute('aria-current',h==='mensajes'?'false':'page');
+ $('#t2').setAttribute('aria-current',h==='mensajes'?'page':'false');
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+</script>
+</body>
+</html>
